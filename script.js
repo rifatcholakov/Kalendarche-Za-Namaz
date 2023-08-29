@@ -1,15 +1,18 @@
 if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/service-worker.js')
+    navigator.serviceWorker
+        .register('/service-worker.js')
         .then((reg) => console.log('service worker registered', reg))
-        .catch((err) => console.error('service worker not registered', err))
+        .catch((err) => console.error('service worker not registered', err));
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-    let selectedCity = localStorage.getItem("selectedCity");
-    const selectedCityElement = document.querySelector("#selected-city");
-    
+document.addEventListener('DOMContentLoaded', async () => {
+    let selectedCity = localStorage.getItem('selectedCity');
+    const selectedCityElement = document.querySelector('#selected-city');
+
     if (!selectedCity) {
-        selectedCity = selectedCityElement.options[selectedCityElement.selectedIndex].value;
+        selectedCity =
+            selectedCityElement.options[selectedCityElement.selectedIndex]
+                .value;
     }
 
     selectedCityElement.value = selectedCity;
@@ -20,52 +23,62 @@ document.addEventListener("DOMContentLoaded", async () => {
         direction: 'vertical',
         scrollbar: {
             draggable: true,
-            el: '.swiper-scrollbar',
+            el: '.swiper-scrollbar'
         },
-        mousewheel: true,
+        mousewheel: true
     });
 
-    selectedCityElement.addEventListener("change", (event) => changeTimeToSelectedCity(event, swiperInstance));
+    selectedCityElement.addEventListener('change', (event) =>
+        changeTimeToSelectedCity(event, swiperInstance)
+    );
     renderPrayerSlides(prayerTimeTable, swiperInstance);
 });
 
 async function changeTimeToSelectedCity(event, swiperInstance) {
     const element = event.target;
     const selectedCity = element.options[element.selectedIndex].value;
-    localStorage.setItem("selectedCity", selectedCity);
+    localStorage.setItem('selectedCity', selectedCity);
 
     const prayerTimeTable = await getTimeForSelectedCity(selectedCity);
 
-    swiperInstance.removeAllSlides()
+    swiperInstance.removeAllSlides();
     renderPrayerSlides(prayerTimeTable, swiperInstance);
 }
 
 function renderPrayerSlides(prayerTimeTable, swiperInstance) {
     const currentFullDate = getCurrentUserDate();
-    const allDatesContainingPrayersForCurrentMonth = prayerTimeTable[currentFullDate.getMonth() + 1];
-    const currentDayPrayer = allDatesContainingPrayersForCurrentMonth[currentFullDate.getDate()];
-    const currentDaySlideTemplate = getPrayerTemplate(currentDayPrayer, currentFullDate, true);
+    const allDatesContainingPrayersForCurrentMonth =
+        prayerTimeTable[currentFullDate.getMonth() + 1];
+    const currentDayPrayer =
+        allDatesContainingPrayersForCurrentMonth[currentFullDate.getDate()];
+    const currentDaySlideTemplate = getPrayerTemplate(
+        currentDayPrayer,
+        currentFullDate,
+        true
+    );
     swiperInstance.appendSlide(currentDaySlideTemplate);
 
     let daysAfterCurrentDate = 1;
     let nextFullDate = getNextDate(currentFullDate, daysAfterCurrentDate);
 
     while (
-        (prayerTimeTable[nextFullDate.getMonth() + 1])
-        || (prayerTimeTable[nextFullDate.getMonth() + 1]?.[nextFullDate.getDate()])
+        prayerTimeTable[nextFullDate.getMonth() + 1] ||
+        prayerTimeTable[nextFullDate.getMonth() + 1]?.[nextFullDate.getDate()]
     ) {
-        const allDatesContainingPrayersForTheMonth = prayerTimeTable[nextFullDate.getMonth() + 1];
-        const prayersForTheDay = allDatesContainingPrayersForTheMonth[nextFullDate.getDate()];
+        const allDatesContainingPrayersForTheMonth =
+            prayerTimeTable[nextFullDate.getMonth() + 1];
+        const prayersForTheDay =
+            allDatesContainingPrayersForTheMonth[nextFullDate.getDate()];
 
         const slideTemplate = getPrayerTemplate(prayersForTheDay, nextFullDate);
         swiperInstance.appendSlide(slideTemplate);
 
-        nextFullDate = getNextDate(currentFullDate, daysAfterCurrentDate)
+        nextFullDate = getNextDate(currentFullDate, daysAfterCurrentDate);
     }
 }
 
 async function getTimeForSelectedCity(selectedCity) {
-    const response = await fetch(`/${selectedCity}-time.json`);
+    const response = await fetch(`/time-table/${selectedCity}-time.json`);
     const prayerTimeTable = await response.json();
 
     return prayerTimeTable;
@@ -79,7 +92,9 @@ function getCurrentUserDate() {
 
 function getNextDate(currentUserDate, daysLater) {
     const currentDate = currentUserDate.getDate();
-    const nextDateAsTimeStamp = currentUserDate.setDate(currentDate + daysLater);
+    const nextDateAsTimeStamp = currentUserDate.setDate(
+        currentDate + daysLater
+    );
     const fullDate = new Date(nextDateAsTimeStamp);
     return fullDate;
 }
@@ -97,7 +112,6 @@ function getNextDate(currentUserDate, daysLater) {
 //     fajrTimeAsDate.setHours(nextDayFajrHours);
 //     fajrTimeAsDate.setMinutes(nextDayFajrMinutes);
 
-
 //     const nightDurationAsTimeStamp = fajrTimeAsDate - maghribTimeAsDate;
 //     const lastThirdAsTimeStamp = fajrTimeAsDate - (nightDurationAsTimeStamp / 3);
 
@@ -113,7 +127,7 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
     const month = fullDate.toLocaleString('bg', { month: 'long' });
     const year = fullDate.getFullYear();
 
-    const isToday = today ? "today" : "hidden";
+    const isToday = today ? 'today' : 'hidden';
 
     return `
     <div class="swiper-slide">
