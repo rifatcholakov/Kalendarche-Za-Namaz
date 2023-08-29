@@ -1,5 +1,5 @@
-cacheName = 'my-cache-v29-08-2023-9:48';
-dynamicCache = 'my-dynamic-cache-v29-08-2023-9:48';
+cacheName = 'my-cache-v29-08-2023-9:54';
+dynamicCache = 'my-dynamic-cache-v29-08-2023-9:54';
 
 const limitCacheSize = (name, size) => {
     caches.open(name).then((cache) => {
@@ -21,8 +21,54 @@ self.addEventListener('install', (event) => {
                     '/fallback.html',
                     '/style.css',
                     '/script.js',
-                    '/gotse-delchev-time.json',
-                    '/sofia-time.json'
+                    '/time-table/aytos-time.json',
+                    '/time-table/balchik-time.json',
+                    '/time-table/blagoevgrad-time.json',
+                    '/time-table/burgas-time.json',
+                    '/time-table/byala-time.json',
+                    '/time-table/dobrich-time.json',
+                    '/time-table/gornaoryahovitsa-time.json',
+                    '/time-table/gotzedelchev-time.json',
+                    '/time-table/harmanli-time.json',
+                    '/time-table/haskovo-time.json',
+                    '/time-table/isperih-time.json',
+                    '/time-table/kaolinovo-time.json',
+                    '/time-table/kardjali-time.json',
+                    '/time-table/karlovo-time.json',
+                    '/time-table/karnobat-time.json',
+                    '/time-table/kavarna-time.json',
+                    '/time-table/kneja-time.json',
+                    '/time-table/kotel-time.json',
+                    '/time-table/krumovgrad-time.json',
+                    '/time-table/kubrat-time.json',
+                    '/time-table/lovech-time.json',
+                    '/time-table/madan-time.json',
+                    '/time-table/montana-time.json',
+                    '/time-table/nikipol-time.json',
+                    '/time-table/novazagora-time.json',
+                    '/time-table/novipazar-time.json',
+                    '/time-table/pazardzhik-time.json',
+                    '/time-table/pleven-time.json',
+                    '/time-table/plovdiv-time.json',
+                    '/time-table/provadiya-time.json',
+                    '/time-table/razgrad-time.json',
+                    '/time-table/ruse-time.json',
+                    '/time-table/shumen-time.json',
+                    '/time-table/silistra-time.json',
+                    '/time-table/sitovo-time.json',
+                    '/time-table/sliven-time.json',
+                    '/time-table/smolyan-time.json',
+                    '/time-table/sofia-time.json',
+                    '/time-table/starazagora-time.json',
+                    '/time-table/svistov-time.json',
+                    '/time-table/targoviste-time.json',
+                    '/time-table/tvarditza-time.json',
+                    '/time-table/varna-time.json',
+                    '/time-table/velikipreslav-time.json',
+                    '/time-table/velikotarnovo-time.json',
+                    '/time-table/velingrad-time.json',
+                    '/time-table/yakoruda-time.json',
+                    '/time-table/yambol-time.json'
                 ])
                 .catch((error) => {
                     console.error('Caching failed:', error);
