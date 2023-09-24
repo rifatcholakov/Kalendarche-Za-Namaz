@@ -1,4 +1,4 @@
-const cacheVersion = 'v24-09-2023-23:46';
+const cacheVersion = 'v25-09-2023-12:13';
 const cacheName = `my-cache-${cacheVersion}`;
 const dynamicCache = `my-dynamic-cache-${cacheVersion}`;
 

@@ -126,10 +126,12 @@ function calculateTehajjudPrayer(maghribPrayerTime, nextDayFajrPrayerTime) {
     return lastThirdOfTheNightAsString;
 }
 
-function isToday(fullDate) {
+function isToday(dateToBeCompared) {
     const currentDate = new Date();
+    const currentDateAsString = `${currentDate.getDate()}/${currentDate.getMonth()}/${currentDate.getFullYear()}`;
+    const dateToBeComparedAsString = `${dateToBeCompared.getDate()}/${dateToBeCompared.getMonth()}/${dateToBeCompared.getFullYear()}`;
 
-    if (currentDate.getTime() === fullDate.getTime()) {
+    if (currentDateAsString === dateToBeComparedAsString) {
         return true;
     }
 
