@@ -33,7 +33,7 @@ body {
 
 .header {
     background: #2e8b57;
-    padding: 1.5em;
+    padding: 1.125em;
     color: #fff;
     text-align: center;
 }
@@ -46,9 +46,6 @@ body {
 
 .hidden {
     display: none;
-}
-
-.today {
 }
 
 .city-select {
