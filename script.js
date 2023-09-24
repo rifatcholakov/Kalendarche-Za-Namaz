@@ -45,35 +45,36 @@ async function changeTimeToSelectedCity(event, swiperInstance) {
     renderPrayerSlides(prayerTimeTable, swiperInstance);
 }
 
-function renderPrayerSlides(prayerTimeTable, swiperInstance) {
-    const currentFullDate = getCurrentUserDate();
-    const allDatesContainingPrayersForCurrentMonth =
-        prayerTimeTable[currentFullDate.getMonth() + 1];
-    const currentDayPrayer =
-        allDatesContainingPrayersForCurrentMonth[currentFullDate.getDate()];
-    const currentDaySlideTemplate = getPrayerTemplate(
-        currentDayPrayer,
-        currentFullDate,
-        true
-    );
-    swiperInstance.appendSlide(currentDaySlideTemplate);
+function renderPrayerSlides(allNamazForThisYear, swiperInstance) {
+    let currentFullDate = new Date();
 
-    let daysAfterCurrentDate = 1;
-    let nextFullDate = getNextDate(currentFullDate, daysAfterCurrentDate);
+    while (currentFullDate.getFullYear() !== 2024) {
+        // Month is zero-indexed so we have to add 1 to get the current month
+        // For example: January is 0, February is 1, etc.
+        const currentMonth = currentFullDate.getMonth() + 1;
+        const currentDate = currentFullDate.getDate();
+        const allNamazForCurrentMonth = allNamazForThisYear[currentMonth];
+        const allNamazForCurrentDay = allNamazForCurrentMonth[currentDate];
 
-    while (
-        prayerTimeTable[nextFullDate.getMonth() + 1] ||
-        prayerTimeTable[nextFullDate.getMonth() + 1]?.[nextFullDate.getDate()]
-    ) {
-        const allDatesContainingPrayersForTheMonth =
-            prayerTimeTable[nextFullDate.getMonth() + 1];
-        const prayersForTheDay =
-            allDatesContainingPrayersForTheMonth[nextFullDate.getDate()];
+        const nextDay = new Date(currentFullDate);
+        nextDay.setDate(currentDate + 1);
+        const nextDayDate = nextDay.getDate();
+        const allNamazForTheNextDay = allNamazForCurrentMonth[nextDayDate];
 
-        const slideTemplate = getPrayerTemplate(prayersForTheDay, nextFullDate);
+        const tehajjudPrayerTime = calculateTehajjudPrayer(
+            allNamazForCurrentDay.maghrib,
+            allNamazForTheNextDay.down
+        );
+
+        allNamazForCurrentDay.tehajjud = tehajjudPrayerTime;
+
+        const slideTemplate = getPrayerTemplate(
+            allNamazForCurrentDay,
+            currentFullDate
+        );
         swiperInstance.appendSlide(slideTemplate);
 
-        nextFullDate = getNextDate(currentFullDate, daysAfterCurrentDate);
+        currentFullDate = getNextDate(currentFullDate, 1);
     }
 }
 
@@ -82,12 +83,6 @@ async function getTimeForSelectedCity(selectedCity) {
     const prayerTimeTable = await response.json();
 
     return prayerTimeTable;
-}
-
-function getCurrentUserDate() {
-    const currentUserTimeAsTimeStamp = Date.now();
-    const fullDate = new Date(currentUserTimeAsTimeStamp);
-    return fullDate;
 }
 
 function getNextDate(currentUserDate, daysLater) {
@@ -99,29 +94,43 @@ function getNextDate(currentUserDate, daysLater) {
     return fullDate;
 }
 
-// function calculateNightPrayer(maghribPrayerTime, nextDayFajrPrayerTime) {
-//     const [maghribHours, maghribMinutes] = maghribPrayerTime.split(":");
+function calculateTehajjudPrayer(maghribPrayerTime, nextDayFajrPrayerTime) {
+    if (!maghribPrayerTime || !nextDayFajrPrayerTime) {
+        return 'липсва';
+    }
 
-//     const maghribTimeAsDate = new Date();
-//     maghribTimeAsDate.setHours(maghribHours);
-//     maghribTimeAsDate.setMinutes(maghribMinutes);
+    const [maghribHours, maghribMinutes] = maghribPrayerTime.split(':');
 
-//     const [nextDayFajrHours, nextDayFajrMinutes] = nextDayFajrPrayerTime.split(":");
-//     const fajrTimeAsDate = new Date();
-//     fajrTimeAsDate.setDate(fajrTimeAsDate.getDate() + 1);
-//     fajrTimeAsDate.setHours(nextDayFajrHours);
-//     fajrTimeAsDate.setMinutes(nextDayFajrMinutes);
+    const maghribTimeAsDate = new Date();
+    maghribTimeAsDate.setHours(maghribHours);
+    maghribTimeAsDate.setMinutes(maghribMinutes);
 
-//     const nightDurationAsTimeStamp = fajrTimeAsDate - maghribTimeAsDate;
-//     const lastThirdAsTimeStamp = fajrTimeAsDate - (nightDurationAsTimeStamp / 3);
+    const [nextDayFajrHours, nextDayFajrMinutes] =
+        nextDayFajrPrayerTime.split(':');
+    const fajrTimeAsDate = new Date();
+    fajrTimeAsDate.setDate(fajrTimeAsDate.getDate() + 1);
+    fajrTimeAsDate.setHours(nextDayFajrHours);
+    fajrTimeAsDate.setMinutes(nextDayFajrMinutes);
 
-//     const lastThirdAsDate = new Date(lastThirdAsTimeStamp);
+    const nightDurationAsTimeStamp = fajrTimeAsDate - maghribTimeAsDate;
+    const oneThirdOfTheNightAsTimeStamp = nightDurationAsTimeStamp / 3;
 
-//     debugger;
-// }
+    const lastThirdOfTheNightStartsAtAsTimeStamp =
+        fajrTimeAsDate - oneThirdOfTheNightAsTimeStamp;
+    const lastThirdOfTheNightAsDate = new Date(
+        lastThirdOfTheNightStartsAtAsTimeStamp
+    );
+
+    const lastThirdOfTheNightAsString = `${lastThirdOfTheNightAsDate.getHours()}:${lastThirdOfTheNightAsDate.getMinutes()}`;
+
+    return lastThirdOfTheNightAsString;
+}
 
 function getPrayerTemplate(prayerTimes, fullDate, today) {
-    ({ down, sunrise, dhuhr, asr, maghrib, isha } = prayerTimes);
+    ({ down, sunrise, dhuhr, asr, maghrib, isha, tehajjud } = prayerTimes);
+    if (!tehajjud) {
+        debugger;
+    }
 
     const date = fullDate.getDate();
     const month = fullDate.toLocaleString('bg', { month: 'long' });
@@ -155,6 +164,10 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
         <p class="prayer">
             <span class="name">Еция:</span>
             <span class="time">${isha}</span>
+        </p>
+        <p class="prayer">
+            <span class="name">Техадж-джуд:</span>
+            <span class="time">${tehajjud}</span>
         </p>
     </div>
     `;

@@ -1,5 +1,5 @@
-cacheName = 'my-cache-v29-08-2023-9:59';
-dynamicCache = 'my-dynamic-cache-v29-08-2023-9:59';
+cacheName = 'my-cache-v24-09-2023-22:18';
+dynamicCache = 'my-dynamic-cache-v24-09-2023-22:18';
 
 const limitCacheSize = (name, size) => {
     caches.open(name).then((cache) => {
