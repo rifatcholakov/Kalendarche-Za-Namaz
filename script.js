@@ -142,7 +142,7 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
     <div class="swiper-slide">
         <h2 class="date"><span class="${isToday}">Днес: </span>${date} ${month} ${year}</h2>
         <p class="prayer">
-            <span class="name">Сабах:</span>
+            <span class="name">Зора:</span>
             <span data-down id="down" class="time">${down}</span>
         </p>
         <p class="prayer">
@@ -150,23 +150,23 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
             <span id="sunrise" class="time">${sunrise}</span>
         </p>
         <p class="prayer">
-            <span class="name">Пладнина:</span>
+            <span class="name">Обяд:</span>
             <span id="dhuhr" class="time">${dhuhr}</span>
         </p>
         <p class="prayer">
-            <span class="name">Икинди:</span>
+            <span class="name">Следобяд:</span>
             <span class="time">${asr}</span>
         </p>
         <p class="prayer">
-            <span class="name">Акшам:</span>
+            <span class="name">Залез:</span>
             <span class="time">${maghrib}</span>
         </p>
         <p class="prayer">
-            <span class="name">Еция:</span>
+            <span class="name">Нощ:</span>
             <span class="time">${isha}</span>
         </p>
         <p class="prayer">
-            <span class="name">Техадж-джуд:</span>
+            <span class="name">Нощен намаз:</span>
             <span class="time">${tehajjud}</span>
         </p>
     </div>
