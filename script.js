@@ -126,6 +126,16 @@ function calculateTehajjudPrayer(maghribPrayerTime, nextDayFajrPrayerTime) {
     return lastThirdOfTheNightAsString;
 }
 
+function isToday(fullDate) {
+    const currentDate = new Date();
+
+    if (currentDate.getTime() === fullDate.getTime()) {
+        return true;
+    }
+
+    return false;
+}
+
 function getPrayerTemplate(prayerTimes, fullDate, today) {
     ({ down, sunrise, dhuhr, asr, maghrib, isha, tehajjud } = prayerTimes);
     if (!tehajjud) {
@@ -136,11 +146,11 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
     const month = fullDate.toLocaleString('bg', { month: 'long' });
     const year = fullDate.getFullYear();
 
-    const isToday = today ? 'today' : 'hidden';
+    const todayClass = isToday(fullDate) ? 'today' : 'hidden';
 
     return `
     <div class="swiper-slide">
-        <h2 class="date"><span class="${isToday}">Днес: </span>${date} ${month} ${year}</h2>
+        <h2 class="date"><span class="${todayClass}">Днес: </span>${date} ${month} ${year}</h2>
         <p class="prayer">
             <span class="name">Зора:</span>
             <span data-down id="down" class="time">${down}</span>
