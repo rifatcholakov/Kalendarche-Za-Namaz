@@ -1,4 +1,4 @@
-const cacheVersion = 'v25-09-2023-12:13';
+const cacheVersion = 'v25-09-2023-12:31';
 const cacheName = `my-cache-${cacheVersion}`;
 const dynamicCache = `my-dynamic-cache-${cacheVersion}`;
 
@@ -80,11 +80,11 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (evt) => {
     evt.waitUntil(
-        caches.keys().then((keys) => {
+        caches.keys().then((cacheNames) => {
             return Promise.all(
-                keys
-                    .filter((key) => key !== cacheName && key !== dynamicCache)
-                    .map((key) => caches.delete(key))
+                cacheNames.map((cacheName) => {
+                    return caches.delete(cacheName);
+                })
             );
         })
     );
