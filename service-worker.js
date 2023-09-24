@@ -1,5 +1,6 @@
-cacheName = 'my-cache-v24-09-2023-23:32';
-dynamicCache = 'my-dynamic-cache-v24-09-2023-23:32';
+const cacheVersion = 'v24-09-2023-23:46';
+const cacheName = `my-cache-${cacheVersion}`;
+const dynamicCache = `my-dynamic-cache-${cacheVersion}`;
 
 const limitCacheSize = (name, size) => {
     caches.open(name).then((cache) => {
@@ -82,7 +83,7 @@ self.addEventListener('activate', (evt) => {
         caches.keys().then((keys) => {
             return Promise.all(
                 keys
-                    .filter((key) => key !== cacheName || key !== dynamicCache)
+                    .filter((key) => key !== cacheName && key !== dynamicCache)
                     .map((key) => caches.delete(key))
             );
         })

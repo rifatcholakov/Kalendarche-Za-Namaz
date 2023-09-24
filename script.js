@@ -138,9 +138,6 @@ function isToday(fullDate) {
 
 function getPrayerTemplate(prayerTimes, fullDate, today) {
     ({ down, sunrise, dhuhr, asr, maghrib, isha, tehajjud } = prayerTimes);
-    if (!tehajjud) {
-        debugger;
-    }
 
     const date = fullDate.getDate();
     const month = fullDate.toLocaleString('bg', { month: 'long' });
