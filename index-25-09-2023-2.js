@@ -57,16 +57,20 @@ function renderPrayerSlides(allNamazForThisYear, swiperInstance) {
         const allNamazForCurrentMonth = allNamazForThisYear[currentMonth];
         const allNamazForCurrentDay = allNamazForCurrentMonth[currentDate];
 
-        const nextDay = new Date(currentFullDate);
-        nextDay.setDate(currentDate + 1);
-        const nextDayDate = nextDay.getDate();
-        const allNamazForTheNextDay = allNamazForCurrentMonth[nextDayDate];
+        const nextFullDate = new Date(currentFullDate);
+        nextFullDate.setDate(currentDate + 1);
+        const nextDate = nextFullDate.getDate();
+        const nextMonth = nextFullDate.getMonth() + 1;
+        const allNamazForNextMonth = allNamazForThisYear[nextMonth];
+        const allNamazForTheNextDay = allNamazForNextMonth[nextDate];
 
         const tehajjudPrayerTime = calculateTehajjudPrayer(
             allNamazForCurrentDay.maghrib,
             allNamazForTheNextDay.down
         );
-
+        if (currentDate == 30) {
+            debugger;
+        }
         allNamazForCurrentDay.tehajjud = tehajjudPrayerTime;
 
         const slideTemplate = getPrayerTemplate(
