@@ -47,7 +47,14 @@ async function changeTimeToSelectedCity(event, swiperInstance) {
 
 function renderPrayerSlides(allNamazForThisYear, swiperInstance) {
     let currentFullDate = new Date();
+
+    const previousYear = currentFullDate.getFullYear() - 1;
+
     currentFullDate.setDate(currentFullDate.getDate() - 1);
+
+    if (currentFullDate.getFullYear() === previousYear) {
+        currentFullDate.setDate(currentFullDate.getDate() + 1);
+    }
 
     while (currentFullDate.getFullYear() !== 2024) {
         // Month is zero-indexed so we have to add 1 to get the current month
