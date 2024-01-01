@@ -49,6 +49,7 @@ function renderPrayerSlides(allNamazForThisYear, swiperInstance) {
     let currentFullDate = new Date();
 
     const previousYear = currentFullDate.getFullYear() - 1;
+    const nextYear = currentFullDate.getFullYear() + 1;
 
     currentFullDate.setDate(currentFullDate.getDate() - 1);
 
@@ -56,7 +57,7 @@ function renderPrayerSlides(allNamazForThisYear, swiperInstance) {
         currentFullDate.setDate(currentFullDate.getDate() + 1);
     }
 
-    while (currentFullDate.getFullYear() !== 2024) {
+    while (currentFullDate.getFullYear() !== nextYear) {
         // Month is zero-indexed so we have to add 1 to get the current month
         // For example: January is 0, February is 1, etc.
         const currentMonth = currentFullDate.getMonth() + 1;
