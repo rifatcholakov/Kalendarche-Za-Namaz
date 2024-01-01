@@ -145,6 +145,20 @@ function isToday(dateToBeCompared) {
     return false;
 }
 
+function isYesterday(dateToBeCompared) {
+    const currentDate = new Date();
+    const yesterdayDateAsString = `${
+        currentDate.getDate() - 1
+    }/${currentDate.getMonth()}/${currentDate.getFullYear()}`;
+    const dateToBeComparedAsString = `${dateToBeCompared.getDate()}/${dateToBeCompared.getMonth()}/${dateToBeCompared.getFullYear()}`;
+
+    if (yesterdayDateAsString === dateToBeComparedAsString) {
+        return true;
+    }
+
+    return false;
+}
+
 function getPrayerTemplate(prayerTimes, fullDate, today) {
     ({ down, sunrise, dhuhr, asr, maghrib, isha, tehajjud } = prayerTimes);
 
@@ -153,12 +167,16 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
     const year = fullDate.getFullYear();
 
     const todayClass = isToday(fullDate) ? 'today' : 'hidden';
+    const yesterdayClass = isYesterday(fullDate) ? 'yesterday' : 'hidden';
 
     return `
     <div class="swiper-slide">
-        <h2 class="date"><span class="${todayClass}">Днес: </span>${date} ${month} ${year}</h2>
+        <h2 class="date">
+            <span class="${todayClass}">Днес: </span>
+            <span class="${yesterdayClass}">Вчера: </span>
+            ${date} ${month} ${year}</h2>
         <p class="prayer">
-            <span class="name">Зора:</span>
+            <span class="name">Сабах:</span>
             <span data-down id="down" class="time">${down}</span>
         </p>
         <p class="prayer">
@@ -166,19 +184,19 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
             <span id="sunrise" class="time">${sunrise}</span>
         </p>
         <p class="prayer">
-            <span class="name">Обяд:</span>
+            <span class="name">Пладнина:</span>
             <span id="dhuhr" class="time">${dhuhr}</span>
         </p>
         <p class="prayer">
-            <span class="name">Следобяд:</span>
+            <span class="name">Икинди:</span>
             <span class="time">${asr}</span>
         </p>
         <p class="prayer">
-            <span class="name">Залез:</span>
+            <span class="name">Акшам:</span>
             <span class="time">${maghrib}</span>
         </p>
         <p class="prayer">
-            <span class="name">Нощ:</span>
+            <span class="name">Еция:</span>
             <span class="time">${isha}</span>
         </p>
         <p class="prayer">
