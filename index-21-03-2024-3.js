@@ -47,6 +47,7 @@ async function changeTimeToSelectedCity(event, swiperInstance) {
 
 function renderPrayerSlides(allNamazForThisYear, swiperInstance) {
     let currentFullDate = new Date();
+    currentFullDate.setHours(0, 0, 0, 0);
 
     const previousYear = currentFullDate.getFullYear() - 1;
     const nextYear = currentFullDate.getFullYear() + 1;
@@ -170,7 +171,7 @@ function isYesterday(dateToBeCompared) {
 function calculateRamadanDayNumber(ramadanStartDate, currentlyDisplayingDate) {
     const ramadanStartDateAsDate = new Date(ramadanStartDate);
     const ramadanEndDateAsDate = new Date(ramadanStartDateAsDate);
-    ramadanEndDateAsDate.setDate(ramadanStartDateAsDate.getDate() + 30);
+    ramadanEndDateAsDate.setDate(ramadanStartDateAsDate.getDate() + 31);
 
     const differenceInMilliseconds = currentlyDisplayingDate.getTime() - ramadanStartDateAsDate.getTime();
     const oneDay = 1000 * 60 * 60 *24;
@@ -183,12 +184,14 @@ function isRamadan(ramadanStartDate, currentlyDisplayingDate) {
     const ramadanStartDateAsDate = new Date(ramadanStartDate);
     const ramadanEndDateAsDate = new Date(ramadanStartDateAsDate);
     ramadanEndDateAsDate.setDate(ramadanStartDateAsDate.getDate() + 30);
-    
-    if(ramadanEndDateAsDate.getTime() < currentlyDisplayingDate.getTime() || ramadanStartDateAsDate.getTime() > currentlyDisplayingDate.getTime()) {
-        return false;
+    if(currentlyDisplayingDate.getDate() === 9) {
+        debugger;
+    }
+    if(ramadanEndDateAsDate.getTime() >= currentlyDisplayingDate.getTime() && ramadanStartDateAsDate.getTime() <= currentlyDisplayingDate.getTime()) {
+        return true;
     }
 
-    return true;
+    return false;
 }
 
 function getPrayerTemplate(prayerTimes, fullDate, today) {
