@@ -1,4 +1,4 @@
-const cacheVersion = 'v21-03-2024-13:08';
+const cacheVersion = 'v21-03-2024-14:25';
 const cacheName = `my-cache-${cacheVersion}`;
 const dynamicCache = `my-dynamic-cache-${cacheVersion}`;
 
@@ -21,7 +21,7 @@ self.addEventListener('install', (event) => {
                     '/index.html',
                     '/fallback.html',
                     '/style.css',
-                    '/index-21-03-2024-1.js',
+                    '/index-21-03-2024-2.js',
                     '/time-table/aytos-time.json',
                     '/time-table/balchik-time.json',
                     '/time-table/blagoevgrad-time.json',
