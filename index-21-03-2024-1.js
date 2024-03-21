@@ -77,7 +77,7 @@ function renderPrayerSlides(allNamazForThisYear, swiperInstance) {
             allNamazForTheNextDay.down
         );
         if (currentDate == 30) {
-            debugger;
+
         }
         allNamazForCurrentDay.tehajjud = tehajjudPrayerTime;
 
@@ -167,6 +167,30 @@ function isYesterday(dateToBeCompared) {
     return false;
 }
 
+function calculateRamadanDayNumber(ramadanStartDate, currentlyDisplayingDate) {
+    const ramadanStartDateAsDate = new Date(ramadanStartDate);
+    const ramadanEndDateAsDate = new Date(ramadanStartDateAsDate);
+    ramadanEndDateAsDate.setDate(ramadanStartDateAsDate.getDate() + 30);
+
+    const differenceInMilliseconds = currentlyDisplayingDate.getTime() - ramadanStartDateAsDate.getTime();
+    const oneDay = 1000 * 60 * 60 *24;
+    const daysSinceStartOfRamadan = Math.floor(differenceInMilliseconds / oneDay);
+
+    return daysSinceStartOfRamadan;
+}
+
+function isRamadan(ramadanStartDate, currentlyDisplayingDate) {
+    const ramadanStartDateAsDate = new Date(ramadanStartDate);
+    const ramadanEndDateAsDate = new Date(ramadanStartDateAsDate);
+    ramadanEndDateAsDate.setDate(ramadanStartDateAsDate.getDate() + 30);
+    
+    if(ramadanEndDateAsDate.getTime() < currentlyDisplayingDate.getTime() || ramadanStartDateAsDate.getTime() > currentlyDisplayingDate.getTime()) {
+        return false;
+    }
+
+    return true;
+}
+
 function getPrayerTemplate(prayerTimes, fullDate, today) {
     ({ down, sunrise, dhuhr, asr, maghrib, isha, tehajjud } = prayerTimes);
 
@@ -176,9 +200,19 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
 
     const todayClass = isToday(fullDate) ? 'today' : 'hidden';
     const yesterdayClass = isYesterday(fullDate) ? 'yesterday' : 'hidden';
+    
+    const ramadanStartDate = "03/11/2024";
+    const isRamadanMonthNow = isRamadan(ramadanStartDate, fullDate);
+    const ramadanClass = isRamadanMonthNow ? 'ramadan' : 'hidden';
+
+    let ramadanDay = "";
+    if(isRamadanMonthNow) {
+        ramadanDay = calculateRamadanDayNumber(ramadanStartDate, fullDate);
+    }
 
     return `
     <div class="swiper-slide">
+        <h3 class="ramadan-text ${ramadanClass}">${ramadanDay} Ден от Месец Рамадан</h3>
         <h2 class="date">
             <span class="${todayClass}">Днес: </span>
             <span class="${yesterdayClass}">Вчера: </span>

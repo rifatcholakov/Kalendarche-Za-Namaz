@@ -85,3 +85,10 @@ body {
 .prayer .time {
     font-size: 1.5em;
 }
+
+.ramadan {
+    text-transform: uppercase;
+	background: linear-gradient(to right, #cfd030 0%, 	#30d081 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
