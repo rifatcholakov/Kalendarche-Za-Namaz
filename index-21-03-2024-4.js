@@ -184,9 +184,7 @@ function isRamadan(ramadanStartDate, currentlyDisplayingDate) {
     const ramadanStartDateAsDate = new Date(ramadanStartDate);
     const ramadanEndDateAsDate = new Date(ramadanStartDateAsDate);
     ramadanEndDateAsDate.setDate(ramadanStartDateAsDate.getDate() + 30);
-    if(currentlyDisplayingDate.getDate() === 9) {
-        debugger;
-    }
+
     if(ramadanEndDateAsDate.getTime() >= currentlyDisplayingDate.getTime() && ramadanStartDateAsDate.getTime() <= currentlyDisplayingDate.getTime()) {
         return true;
     }
