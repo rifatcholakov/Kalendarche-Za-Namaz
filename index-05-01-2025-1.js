@@ -202,7 +202,7 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
     const todayClass = isToday(fullDate) ? 'today' : 'hidden';
     const yesterdayClass = isYesterday(fullDate) ? 'yesterday' : 'hidden';
     
-    const ramadanStartDate = "03/10/2024";
+    const ramadanStartDate = "28/02/2025";
     const isRamadanMonthNow = isRamadan(ramadanStartDate, fullDate);
     const ramadanClass = isRamadanMonthNow ? 'ramadan' : 'hidden';
 
@@ -243,7 +243,7 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
             <span class="time">${isha}</span>
         </p>
         <p class="prayer">
-            <span class="name">Нощен намаз:</span>
+            <span class="name">Техадж-джуд:</span>
             <span class="time">${tehajjud}</span>
         </p>
     </div>
