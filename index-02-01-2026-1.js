@@ -211,6 +211,8 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
         ramadanDay = calculateRamadanDayNumber(ramadanStartDate, fullDate);
     }
 
+    const isFriday = fullDate.getDay() === 5;
+
     return `
     <div class="swiper-slide">
         <h3 class="ramadan-text ${ramadanClass}">${ramadanDay} Ден от Месец Рамадан</h3>
@@ -227,7 +229,7 @@ function getPrayerTemplate(prayerTimes, fullDate, today) {
             <span id="sunrise" class="time">${sunrise}</span>
         </p>
         <p class="prayer">
-            <span class="name">Пладнина:</span>
+            <span class="name">${isFriday ? 'Джумая' : 'Пладнина'}:</span>
             <span id="dhuhr" class="time">${dhuhr}</span>
         </p>
         <p class="prayer">
