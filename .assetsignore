@@ -1,0 +1,8 @@
+.git
+src
+functions
+wrangler.jsonc
+node_modules
+.wrangler
+.prettierrc
+.assetsignore
